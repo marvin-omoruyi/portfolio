@@ -8,6 +8,16 @@ p {
     color: white;
 }
 
+li {
+    color: white;
+    width: 50%;
+    list-style: none;
+}
+
+li p {
+    margin: 0px;
+}
+
 h1 {
     color: white;
     margin: 0px;
@@ -58,5 +68,10 @@ nav a {
 }
 
 nav a:hover {
-    opacity: 0.6;
+    opacity: 0.7;
+}
+
+a {
+    text-decoration: none;
+    color: white;
 }
