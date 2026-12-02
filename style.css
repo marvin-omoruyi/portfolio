@@ -4,6 +4,24 @@
     --primary-colour-very-dark: #00001a;
 }
 
+nav {
+    border-bottom: 2px solid white;
+}
+
+.center-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 30%;
+    margin-right: 30%;
+}
+
+hr {
+    width: 100%;
+    background-color: white;
+    color: white;
+}
+
 p {
     color: white;
 }
@@ -19,6 +37,11 @@ li p {
 }
 
 h1 {
+    color: white;
+    margin: 0px;
+}
+
+h2 {
     color: white;
     margin: 0px;
 }

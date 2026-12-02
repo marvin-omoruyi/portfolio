@@ -1,5 +1,5 @@
 const routes = [
-  { path: /^\/$/, file: "views/about.html"  },
+  { path: /^\/$/, file: "views/home.html"  },
   { path: /^\/about$/, file: "views/about.html" },
   { path: /^\/projects$/, file: "views/projects.html" },
   { path: /^\/experience$/, file: "views/experience.html" },
