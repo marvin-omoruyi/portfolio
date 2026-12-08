@@ -1,11 +1,10 @@
 :root {
-    --primary-colour: #20203a;
-    --primary-colour-dark: #10102a;
-    --primary-colour-very-dark: #00001a;
-}
+    --primary-colour: #ffffff;
+    --primary-colour-dark: #e0e0e0;
+    --primary-colour-very-dark: #606060;
 
-nav {
-    border-bottom: 2px solid white;
+    --heading-colour: #202020;
+    --text-colour: #606060;
 }
 
 .center-div {
@@ -23,7 +22,7 @@ hr {
 }
 
 p {
-    color: white;
+    color: var(--text-colour);
 }
 
 li {
@@ -37,17 +36,17 @@ li p {
 }
 
 h1 {
-    color: white;
+    color: var(--heading-colour);
     margin: 0px;
 }
 
 h2 {
-    color: white;
+    color: var(--heading-colour);
     margin: 0px;
 }
 
 h3 {
-    color: white;
+    color: var(--heading-colour);
     margin: 0px
 }
 
@@ -67,6 +66,11 @@ body {
     height: 100%;
 }
 
+a {
+    text-decoration: none;
+    color: var(--text-colour);
+}
+
 nav {
     width: 100%;
     height: 3rem;
@@ -74,27 +78,26 @@ nav {
     gap: 1%;
     background-color: var(--primary-colour-dark);
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
+    border-bottom: 2px solid var(--primary-colour-very-dark);
 }
 
 nav a {
     width: 10%;
     height: 100%;
-    color: white;
     text-align: center;
     text-decoration: none;
+
+    color: var(--heading-colour);
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
     opacity: 1;
+
+    font-weight: 700;
 }
 
 nav a:hover {
     opacity: 0.7;
-}
-
-a {
-    text-decoration: none;
-    color: white;
 }

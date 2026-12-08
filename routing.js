@@ -1,45 +1,43 @@
-const routes = [
-  { path: /^\/$/, file: "views/home.html"  },
-  { path: /^\/about$/, file: "views/about.html" },
-  { path: /^\/projects$/, file: "views/projects.html" },
-  { path: /^\/experience$/, file: "views/experience.html" },
-  { path: /^\/contact$/, file: "views/contact.html" },
-];
+const routes = {
+  "/": "/views/home.html",
+  "/about": "/views/about.html",
+  "/projects": "/views/projects.html",
+  "/experience": "/views/experience.html",
+  "/contact": "/views/contact.html",
+};
 
-const app = document.getElementById("app")
-const cache = {};
+const app = document.getElementById("app");
 
-async function loadView(file) {
-  if (cache[file]) return cache[file];
-  const res = await fetch(file);
-  if (!res.ok) throw new Error(`Failed to load ${file}`);
-  return (cache[file] = await res.text());
-}
-
+// loads the right view for the current URL and show it
 async function render() {
-  const path = location.hash.slice(1) || "/";   // hash routing
-  let file = "views/404.html";
-  let params = {};
-
-  for (const route of routes) {
-    const match = path.match(route.path);
-    if (match) {
-      file = route.file;
-      params = match.groups || {};
-      break;
-    }
-  }
+  const path = window.location.pathname;
+  const file = routes[path] || "/views/404.html";
 
   try {
-    let html = await loadView(file);
-    // optional: simple {{placeholder}} templating
-    html = html.replace(/\{\{(\w+)\}\}/g, (_, key) => params[key] ?? "");
-    app.innerHTML = html;
-  } catch (err) {
-    app.textContent = "Something went wrong loading this page.......";
-    console.error(err);
+    const response = await fetch(file);
+    if (!response.ok) throw new Error("View not found");
+    app.innerHTML = await response.text();
+  } catch (error) {
+    app.innerHTML = "<h1>Page not found</h1>";
   }
 }
 
-window.addEventListener("hashchange", render);
+// changes the URL without reloading the page then shows the new view
+function navigate(url) {
+  history.pushState({}, "", url);
+  render();
+}
+
+// intercept clicks on links that have the data-link attribute
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-link]");
+  if (!link) return;
+  event.preventDefault();
+  navigate(link.getAttribute("href"));
+});
+
+// make the browser's back/forward buttons work
+window.addEventListener("popstate", render);
+
+// show the correct view when the site first loadz
 render();
