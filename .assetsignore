@@ -2,3 +2,4 @@ wrangler.jsonc
 .assetsignore
 serve.json
 node_modules
+.git/
