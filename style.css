@@ -61,7 +61,7 @@ html {
 }
 
 main {
-    padding: 2%;
+    padding: 20px;
 }
 
 body {
@@ -120,13 +120,47 @@ footer p {
     margin: 0px;
 }
 
+/* portfolio images class */
 .images {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 2rem;
 }
 
 .images img {
     width: 20%;
+}
+
+/* for small laptops + tabletz */
+@media screen and (max-width: 800px) {
+    .center-div {
+        margin-left: 20%;
+        margin-right: 20%;
+    }
+
+    .images {
+        gap: 1rem;
+    }
+
+    .images img {
+        width: 40%;
+    }
+}
+
+/* media query for phonez */
+@media screen and (max-width: 640px) {
+    main {
+        padding: 12px;
+    }
+
+    header {
+        justify-content: space-around;
+    }
+
+    .center-div {
+        margin-left: 10%;
+        margin-right: 10%;
+    }
 }
