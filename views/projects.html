@@ -11,11 +11,14 @@
                 Breakout Redux is a variation of the classic video game Atari Breakout. It is built with Rust's Bevy game
                 engine and is in development. As of the latest update, it features a movable paddle, balls that bounce
                 off of the paddle, and walls that confine the game scene.
-                <br/><br/>
+            </p>
+                <img class="project_image" src="../images/breakout_redux.png">
+            <p>
                 This project uses Bevy's built in Entity Component System architecture, which gives a direct focus on
                 composition rather than inheritance. This works extremely well with Rust's borrow checker, and prevents
                 me from having to 'fight the borrow checker', which cannot be said for trying to implement a paradigm
-                such as Object Oriented, which is notorios for being difficult to properly implement in Rust.
+                such as Object Oriented, which is notoriously difficult to implement in Rust without throwing away compile
+                time guarantees such as memory safety.
                 <br/><br/>
                 To allow for the ball to deflect off of other entities, I implemented a basic hitbox system with the
                 built-in `Aabb2d` for the rectangular shapes, and a `BoundingCircle` for the balls. This allowed me to
@@ -30,6 +33,24 @@
             </p>
             <h4><a href="https://github.com/marvin-omoruyi/breakout-redux" target="_blank">
                 repository: breakout-redux
+            </a></h4>
+        </li>
+        <br/><br/>
+        <li>
+            <h3>url-shortener</h3>
+            <h4>nov 2026 - present</h4>
+            <p>
+                This project is an implementation of a basic URL shortener. It works with the `axum` and `tokio` crate to
+                create HTTP endpoints.
+                <br/><br/>
+                It features custom error types, and persistance/caching are in development.
+                <br/><br/>
+                The project repository goes into details on the implementation of the APIs and how the project is
+                containerized, stored on the cloud and being shipped. Note that this project is still under development,
+                and will be complete by Jan. 2027 at the earliest, since I need to prepare for my finals.
+            </p>
+            <h4><a href="https://github.com/marvin-omoruyi/url-shortener" target="_blank">
+                repository: url-shortener
             </a></h4>
         </li>
     </ol>
