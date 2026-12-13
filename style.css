@@ -31,7 +31,6 @@ ul {
 
 li {
     color: var(--text-colour);
-    width: 50%;
     list-style: square;
 }
 
@@ -52,6 +51,11 @@ h2 {
 h3 {
     color: var(--heading-colour);
     margin: 0px
+}
+
+h4 {
+    color: var(--text-colour);
+    margin: 0px;
 }
 
 html {
